@@ -6,13 +6,13 @@
     <title>Adarsh Rao</title>
     <meta
       name="description"
-      content="Adarsh Rao, software engineer at Mastercard looking for forward deployed engineer roles. React, Java, LLM agents."
+      content="Adarsh Rao, full stack engineer at Mastercard looking for full stack roles. React, TypeScript, Java, Spring Boot."
     />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Adarsh Rao, Software Engineer" />
+    <meta property="og:title" content="Adarsh Rao, Full Stack Engineer" />
     <meta
       property="og:description"
-      content="Software engineer at Mastercard looking for forward deployed engineer roles."
+      content="Full stack engineer at Mastercard looking for full stack roles."
     />
     <meta name="twitter:card" content="summary" />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
@@ -28,10 +28,12 @@
     <div class="page">
       <header class="top">
         <a class="email" href="mailto:adrao18020@gmail.com">adrao18020@gmail.com</a>
+        <a class="email" href="tel:+16464503172">(646) 450-3172</a>
         <nav class="links" aria-label="elsewhere">
           <a href="https://linkedin.com/in/sa4drao" target="_blank" rel="noopener">LinkedIn</a>
           <a href="https://github.com/SA4DRAO" target="_blank" rel="noopener">GitHub</a>
           <a href="./resume.pdf" target="_blank" rel="noopener">Resume</a>
+          <a href="./resume-ai.pdf" target="_blank" rel="noopener">AI resume</a>
         </nav>
       </header>
 
@@ -44,9 +46,9 @@
           <p class="kicker">hi, I'm</p>
           <h1>Adarsh Rao</h1>
           <p class="lede">
-            Software engineer.<br />
+            Full stack engineer.<br />
             Shipping to 20,000 users at Mastercard,<br />
-            looking for forward deployed roles
+            looking for full stack roles
           </p>
           <p class="where">Bengaluru · open to relocating to the US or Canada</p>
           <a class="pill" href="./resume.pdf" target="_blank" rel="noopener">resume</a>
@@ -64,13 +66,14 @@
               Operational Reports 2.0: issuers, acquirers and affiliates use it to find, subscribe to and download 400+ payment reports. 20,000 users worldwide.
             </p>
             <ul class="highlights">
+              <li>Led the rewrite from Angular to React, cutting load time by 75% (Largest Contentful Paint from 6s to 1.5s). Split the Billing Query Tool out of the monolith into its own micro-frontend with its own Jenkins CI/CD pipelines, and owned its release to production. 500+ users.</li>
               <li>Own the frontend for the whole app (report search, chatbot, recommendations, subscriptions, exports), working with product and business owners as requirements kept changing. I also handle production incidents, tracing them through Splunk logs.</li>
+              <li>Owned the microservices, frontend and ETL pipeline work for the modernization initiative that moves the platform's services to microservices on AWS under PCI-DSS, where nothing can be stored unencrypted at rest, while keeping live services running.</li>
+              <li>Fixed a production OutOfMemoryError in a batch ETL pipeline by streaming payloads straight into an Oracle BLOB. In a heap A/B benchmark the new path completed at 36 MB, where the old one failed at 96 MB or less.</li>
+              <li>Measured a 69% to 81% drop in logging tail latency (p99 and p99.9 at 8 threads) with a JMH benchmark, then wrote a hybrid design backed by a crash-loss simulation and a phased canary rollout. It was adopted into follow-up work.</li>
               <li>Built the frontend and the report-matching logic for the app's production RAG chatbot. Answers that mention a report show a different card depending on whether the user is subscribed to it. I also took part in the UI/UX discussions on the generative UI.</li>
               <li>Prototyped an on-device search agent on Chrome's built-in LLM, with no server round trip. Chrome has no native function calling, so a JSON-Schema-constrained intent extractor turns natural language into a typed query, calls the real backend API and feeds the results back for a summary. It also exposes a WebMCP tool schema.</li>
               <li>Built and demoed internal LLM agents (a defect-solver bot, a feature-implementation bot and automated testing agents) that got the team using AI tools in its development workflow.</li>
-              <li>Owned the microservices, frontend and ETL pipeline work for the modernization initiative that moves the platform's services to microservices on AWS under PCI-DSS, where nothing can be stored unencrypted at rest, while keeping live services running.</li>
-              <li>Led the rewrite from Angular to React, cutting load time by 75% (Largest Contentful Paint from 6s to 1.5s). Split the Billing Query Tool out of the monolith into its own micro-frontend with its own Jenkins CI/CD pipelines, and owned its release to production. 500+ users.</li>
-              <li>Measured a 69% to 81% drop in logging tail latency (p99 and p99.9 at 8 threads) with a JMH benchmark, then wrote a hybrid design backed by a crash-loss simulation and a phased canary rollout. It was adopted into follow-up work.</li>
             </ul>
           </article>
 
@@ -109,6 +112,17 @@
 
           <article class="entry entry--compact">
             <div class="entry-top">
+              <h3>Remi</h3>
+              <span class="entry-meta">open source · 2026</span>
+            </div>
+            <p>
+              Open-source LLM observability in the same space as LangSmith and Langfuse, built solo. It takes OpenTelemetry traces from LangChain and LangGraph agents through an authenticated multi-tenant proxy into ClickHouse, with no SDK to install. It has flame-chart timelines, per-release comparison and an LLM-as-judge pipeline. It runs on a team's own infrastructure, with SSO, a tamper-evident audit log and restore-verified backups. I cut an aggregate query from 234ms to 26ms on 560K rows. Java 21, Spring Boot, ClickHouse, React.
+              <a href="https://github.com/SA4DRAO/remi-observability" target="_blank" rel="noopener">github</a>
+            </p>
+          </article>
+
+          <article class="entry entry--compact">
+            <div class="entry-top">
               <h3>Voter Buddy</h3>
               <span class="entry-meta">Lok Sabha 2024</span>
             </div>
@@ -126,17 +140,6 @@
               An app for children aged 1 to 5 with hearing impairment and speech delay. It listens to the child's speech and suggests corrections, and uses image-recognition flashcards in 10+ Indian languages. I built it with one other student, guided by a faculty member. We tested it with 10 children under a speech therapist at the District Early Intervention Centre, then presented it to the centre.
               <a href="https://www.thehindu.com/news/national/telangana/nit-warangal-unveils-amma-app-to-aid-children-with-hearing-impairment-and-speech-delay/article68196965.ece" target="_blank" rel="noopener">The Hindu</a>
               <a href="https://github.com/SA4DRAO/amma" target="_blank" rel="noopener">github</a>
-            </p>
-          </article>
-
-          <article class="entry entry--compact">
-            <div class="entry-top">
-              <h3>Remi</h3>
-              <span class="entry-meta">open source · 2026</span>
-            </div>
-            <p>
-              Open-source LLM observability in the same space as LangSmith and Langfuse, built solo. It takes OpenTelemetry traces from LangChain and LangGraph agents through an authenticated multi-tenant proxy into ClickHouse, with no SDK to install. It has flame-chart timelines, per-release comparison and an LLM-as-judge pipeline. It runs on a team's own infrastructure, with SSO, a tamper-evident audit log and restore-verified backups. I cut an aggregate query from 234ms to 26ms on 560K rows. Java 21, Spring Boot, ClickHouse, React.
-              <a href="https://github.com/SA4DRAO/remi-observability" target="_blank" rel="noopener">github</a>
             </p>
           </article>
 
@@ -168,12 +171,14 @@
           <dl class="skills">
             <dt>languages</dt>
             <dd>Java, TypeScript, JavaScript, Python, SQL</dd>
-            <dt>llm</dt>
-            <dd>LangGraph, LangChain, RAG, vector search, prompt engineering, OpenTelemetry</dd>
-            <dt>build</dt>
-            <dd>React, Spring Boot, Node.js, FastAPI, Flutter</dd>
+            <dt>frontend</dt>
+            <dd>React, Redux, Angular, Flutter</dd>
+            <dt>backend</dt>
+            <dd>Spring Boot, Hibernate, REST APIs, Node.js, FastAPI</dd>
             <dt>data and infra</dt>
             <dd>Oracle, PostgreSQL, ClickHouse, Neo4j, AWS, Docker, Jenkins, Splunk</dd>
+            <dt>llm</dt>
+            <dd>LangGraph, LangChain, RAG, vector search, OpenTelemetry</dd>
           </dl>
         </section>
 
@@ -198,7 +203,7 @@
 
         <section class="block closer">
           <p class="closer-text">
-            I'm looking for forward deployed engineer roles, where I work directly with customers and own their problem until it runs in production. Email me at <a href="mailto:adrao18020@gmail.com">adrao18020@gmail.com</a>.
+            I'm looking for full stack engineering roles, where I own a feature from the database to the UI and keep it running in production. Email me at <a href="mailto:adrao18020@gmail.com">adrao18020@gmail.com</a> or call <a href="tel:+16464503172">(646) 450-3172</a>.
           </p>
         </section>
       </main>
